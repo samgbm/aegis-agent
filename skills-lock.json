@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "skills": {
+    "build": {
+      "source": "helius-labs/core-ai",
+      "commit": "07ecbec3b793ac9b05d3311e474242922814ca4a",
+      "sourceType": "github",
+      "skillPath": "helius-plugin/skills/build/SKILL.md",
+      "computedHash": "fa467b0fb0b32345c2332dd4a84ab22208ba0ddbcdca77710a093e771386e3c5"
+    },
+    "jupiter": {
+      "source": "helius-labs/core-ai",
+      "commit": "07ecbec3b793ac9b05d3311e474242922814ca4a",
+      "sourceType": "github",
+      "skillPath": "helius-plugin/skills/jupiter/SKILL.md",
+      "computedHash": "28de398beac0f982d40ab38cb9bd8ca74b41b466de644fbbb17ff27a8dfa272e"
+    },
+    "phantom": {
+      "source": "helius-labs/core-ai",
+      "commit": "07ecbec3b793ac9b05d3311e474242922814ca4a",
+      "sourceType": "github",
+      "skillPath": "helius-plugin/skills/phantom/SKILL.md",
+      "computedHash": "f7e5f9c9c555f27a56d62007e60b366ba87dd596aac3fc876d1aad391e4eebb4"
+    },
+    "solana-dev": {
+      "source": "solana-foundation/solana-dev-skill",
+      "commit": "c9da2624cc6baca5c8c2123ea50d92ef19f1c917",
+      "sourceType": "github",
+      "skillPath": "skills/solana-dev/SKILL.md",
+      "computedHash": "0f3eb0a58a81d12e9848dd805f1eaffa2783d14db9430aee571598e4b693fff9"
+    }
+  }
+}

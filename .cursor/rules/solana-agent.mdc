@@ -1,0 +1,28 @@
+--- 
+description: Solana MCP, Helius verification, and Anchor deployment workflow 
+globs: ["**/*.ts", "**/*.tsx", "**/*.rs", "**/Anchor.toml"] 
+alwaysApply: true 
+--- 
+ 
+
+# Solana Ecosystem Agent Workflow 
+ 
+
+1. **Docs & Security First (`solana-mcp`):** 
+   - Prefer `solana-mcp` tools (`list_sections`, `get_documentation`, `Solana_Documentation_Search`) over model memory for Solana and Anchor APIs. 
+   - Whenever writing or editing Solana Rust programs (Anchor/Pinocchio), ALWAYS run `program_autofixer` and apply fixes in a loop until `require_another_tool_call_after_fixing` is `false`. 
+ 
+
+2. **On-Chain Verification & Analytics (`helius` MCP):** 
+   - Use the `helius` MCP tools to verify transaction signatures, inspect parsed logs and SPL Memo payloads, check Devnet/Mainnet wallet balances, and estimate priority fees. 
+   - Never ask the user to manually copy-paste Solscan data when you can query it directly via `helius` MCP. 
+ 
+
+3. **Program Deployment & Live Logs (CLI):** 
+   - Use `anchor build` and `anchor deploy --provider.cluster devnet` for deploying programs. 
+   - Use `solana confirm -v <TX_SIG>` or `solana logs` in the terminal for quick CLI verification. 
+   - Never deploy to `mainnet-beta` unless the user explicitly approves it. 
+ 
+
+4. **AegisAgent SDK Constraint:** 
+   - For the Next.js frontend/backend in this repo, use `@solana/web3.js` v1.98.0 (do not mix in `@solana/kit` v2 syntax unless explicitly requested). 

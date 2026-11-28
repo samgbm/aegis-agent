@@ -1,0 +1,1 @@
+    Always use Next.js 15 App Router with TypeScript strict mode. Use @solana/web3.js v1.98.0 APIs ONLY—never use @solana/kit or v2 syntax. All wallet components must be "use client" and dynamically imported with { ssr: false } to prevent Next.js hydration errors. Style with Tailwind v4 dark-mode terminal aesthetics (bg-slate-950, emerald-400, rose-500, amber-400). 

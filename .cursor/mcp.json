@@ -1,0 +1,11 @@
+{ 
+  "mcpServers": { 
+    "solana-mcp": { 
+      "url": "https://mcp.solana.com/mcp" 
+    }, 
+    "helius": { 
+      "command": "npx", 
+      "args": ["-y", "helius-mcp@latest"] 
+    } 
+  } 
+} 
