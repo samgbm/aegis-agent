@@ -11,19 +11,23 @@
     "generate:agent-wallet": "tsx scripts/generate-agent-wallet.ts"
   },
   "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.111",
+    "@ai-sdk/openai": "^4.0.125",
     "@solana/spl-token": "^0.4.15",
     "@solana/wallet-adapter-base": "^0.9.28",
     "@solana/wallet-adapter-react": "^0.15.40",
     "@solana/wallet-adapter-react-ui": "^0.9.40",
     "@solana/web3.js": "^1.99.0",
     "@upstash/redis": "^1.41.1",
+    "ai": "^7.0.184",
     "bs58": "^6.0.0",
     "clsx": "2.1.1",
     "lucide-react": "0.483.0",
     "next": "15.2.9",
     "react": "19.0.0",
     "react-dom": "19.0.0",
-    "tailwind-merge": "3.0.2"
+    "tailwind-merge": "3.0.2",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

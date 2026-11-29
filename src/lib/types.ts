@@ -18,11 +18,22 @@ export interface GuardrailPolicy {
 
 export type ThoughtLevel = "info" | "warn" | "error";
 
-/** One line in the Agent Thought Stream, delivered over SSE in Increment 3. */
+/** One line in the Increment 1 placeholder stream. */
 export interface ThoughtEvent {
   id: string;
   /** Display label such as "T+00:01" or a wall-clock time. */
   time: string;
+  level: ThoughtLevel;
+  message: string;
+}
+
+export type ThoughtChannel = "ML" | "402-PAY" | "AI-BRAIN" | "LLM-TELEMETRY" | "SOLANA-TX";
+
+/** One live line in the Increment 3 Agent Thought Stream. */
+export interface AgentThought {
+  id: string;
+  time: string;
+  channel: ThoughtChannel;
   level: ThoughtLevel;
   message: string;
 }

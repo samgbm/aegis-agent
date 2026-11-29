@@ -1,9 +1,10 @@
 export const DEFAULT_SOLANA_RPC_URL = "https://api.devnet.solana.com";
 
-/** Server-only variables. They are optional in Increment 1 and consumed from Increment 2 onward. */
+/** Server-only variables. They are optional in Increment 1. Never prefix them with NEXT_PUBLIC_. */
 export const SERVER_ENV_KEYS = [
   "AGENT_PRIVATE_KEY",
-  "GEMINI_API_KEY",
+  "OPENAI_API_KEY",
+  "ANTHROPIC_API_KEY",
   "UPSTASH_REDIS_REST_URL",
   "UPSTASH_REDIS_REST_TOKEN",
 ] as const;
@@ -19,7 +20,8 @@ export interface EnvConfig {
   solanaRpcUrl: string;
   agentPrivateKey?: string;
   oracleRecipientPubkey?: string;
-  geminiApiKey?: string;
+  openaiApiKey?: string;
+  anthropicApiKey?: string;
   upstashRedisRestUrl?: string;
   upstashRedisRestToken?: string;
 }
@@ -58,7 +60,8 @@ export function parseEnv(source: EnvSource = process.env): EnvConfig {
     solanaRpcUrl: parseRpcUrl(read(source, "NEXT_PUBLIC_SOLANA_RPC_URL")),
     agentPrivateKey: read(source, "AGENT_PRIVATE_KEY"),
     oracleRecipientPubkey: read(source, "ORACLE_RECIPIENT_PUBKEY"),
-    geminiApiKey: read(source, "GEMINI_API_KEY"),
+    openaiApiKey: read(source, "OPENAI_API_KEY"),
+    anthropicApiKey: read(source, "ANTHROPIC_API_KEY"),
     upstashRedisRestUrl: read(source, "UPSTASH_REDIS_REST_URL"),
     upstashRedisRestToken: read(source, "UPSTASH_REDIS_REST_TOKEN"),
   };

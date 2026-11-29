@@ -14,7 +14,8 @@ const FULL_ENV = {
   NEXT_PUBLIC_SOLANA_RPC_URL: "https://devnet.example-rpc.com/?api-key=abc",
   AGENT_PRIVATE_KEY: "agent-key",
   ORACLE_RECIPIENT_PUBKEY: "oracle-recipient",
-  GEMINI_API_KEY: "gemini-key",
+  OPENAI_API_KEY: "openai-key",
+  ANTHROPIC_API_KEY: "anthropic-key",
   UPSTASH_REDIS_REST_URL: "https://example.upstash.io",
   UPSTASH_REDIS_REST_TOKEN: "upstash-token",
 };
@@ -26,10 +27,10 @@ describe("parseEnv", () => {
   });
 
   it("treats empty and whitespace-only values as unset", () => {
-    const config = parseEnv({ NEXT_PUBLIC_SOLANA_RPC_URL: "   ", GEMINI_API_KEY: "" });
+    const config = parseEnv({ NEXT_PUBLIC_SOLANA_RPC_URL: "   ", OPENAI_API_KEY: "" });
 
     expect(config.solanaRpcUrl).toBe(DEFAULT_SOLANA_RPC_URL);
-    expect(config.geminiApiKey).toBeUndefined();
+    expect(config.openaiApiKey).toBeUndefined();
   });
 
   it("reads and trims every configured variable", () => {
@@ -39,7 +40,8 @@ describe("parseEnv", () => {
       solanaRpcUrl: FULL_ENV.NEXT_PUBLIC_SOLANA_RPC_URL,
       agentPrivateKey: "agent-key",
       oracleRecipientPubkey: "oracle-recipient",
-      geminiApiKey: "gemini-key",
+      openaiApiKey: "openai-key",
+      anthropicApiKey: "anthropic-key",
       upstashRedisRestUrl: "https://example.upstash.io",
       upstashRedisRestToken: "upstash-token",
     });
@@ -72,6 +74,8 @@ describe("checkEnvHealth", () => {
     expect(health.usingDefaultRpc).toBe(false);
     expect(health.missing).toEqual([]);
     expect(JSON.stringify(health)).not.toContain("agent-key");
+    expect(JSON.stringify(health)).not.toContain("openai-key");
+    expect(JSON.stringify(health)).not.toContain("anthropic-key");
     expect(JSON.stringify(health)).not.toContain("upstash-token");
   });
 });

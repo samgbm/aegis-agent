@@ -1,0 +1,26 @@
+---
+description: Verifiable multi-provider LLM calls for the Aegis threat brain
+alwaysApply: true
+---
+
+# AI brain
+
+Use Vercel AI SDK v7 (`ai`). Every structured call goes through `generateText` and reads `result.output`. Do not use `generateObject`.
+
+```ts
+const result = await generateText({
+  model: openai("gpt-6.2-sol"),
+  instructions,
+  output: Output.object({ schema }),
+  prompt,
+  abortSignal: AbortSignal.timeout(12000),
+  maxRetries: 0,
+});
+const data = result.output;
+```
+
+Model IDs are exact: `openai("gpt-6.2-sol")` is primary, `anthropic("claude-haiku-5-5")` is the automatic fallback.
+
+Every LLM call goes through `src/lib/ai/llmClient.ts`. Log `logger.info("LLM_API_CALL_VERIFIED", telemetry)` and return that telemetry. Include provider, requestedModel, resolvedModelId, providerResponseId, latencyMs, token usage, and failoverTriggered. On primary failure, log `logger.warn("LLM_PRIMARY_FAILED_FAILING_OVER", ...)` and retry the fallback.
+
+Never mock LLM responses in production routes.
