@@ -10,11 +10,15 @@ export const SERVER_ENV_KEYS = [
 
 export type ServerEnvKey = (typeof SERVER_ENV_KEYS)[number];
 
-export const ENV_KEYS = ["NEXT_PUBLIC_SOLANA_RPC_URL", ...SERVER_ENV_KEYS] as const;
+/** Optional treasury that receives the HTTP 402 micro-fee. Falls back to the agent wallet. */
+export const OPTIONAL_ENV_KEYS = ["ORACLE_RECIPIENT_PUBKEY"] as const;
+
+export const ENV_KEYS = ["NEXT_PUBLIC_SOLANA_RPC_URL", ...OPTIONAL_ENV_KEYS, ...SERVER_ENV_KEYS] as const;
 
 export interface EnvConfig {
   solanaRpcUrl: string;
   agentPrivateKey?: string;
+  oracleRecipientPubkey?: string;
   geminiApiKey?: string;
   upstashRedisRestUrl?: string;
   upstashRedisRestToken?: string;
@@ -53,6 +57,7 @@ export function parseEnv(source: EnvSource = process.env): EnvConfig {
   return {
     solanaRpcUrl: parseRpcUrl(read(source, "NEXT_PUBLIC_SOLANA_RPC_URL")),
     agentPrivateKey: read(source, "AGENT_PRIVATE_KEY"),
+    oracleRecipientPubkey: read(source, "ORACLE_RECIPIENT_PUBKEY"),
     geminiApiKey: read(source, "GEMINI_API_KEY"),
     upstashRedisRestUrl: read(source, "UPSTASH_REDIS_REST_URL"),
     upstashRedisRestToken: read(source, "UPSTASH_REDIS_REST_TOKEN"),

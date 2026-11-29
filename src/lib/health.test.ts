@@ -13,6 +13,7 @@ import { formatLogEntry, logger } from "./logger";
 const FULL_ENV = {
   NEXT_PUBLIC_SOLANA_RPC_URL: "https://devnet.example-rpc.com/?api-key=abc",
   AGENT_PRIVATE_KEY: "agent-key",
+  ORACLE_RECIPIENT_PUBKEY: "oracle-recipient",
   GEMINI_API_KEY: "gemini-key",
   UPSTASH_REDIS_REST_URL: "https://example.upstash.io",
   UPSTASH_REDIS_REST_TOKEN: "upstash-token",
@@ -37,6 +38,7 @@ describe("parseEnv", () => {
     expect(config).toEqual({
       solanaRpcUrl: FULL_ENV.NEXT_PUBLIC_SOLANA_RPC_URL,
       agentPrivateKey: "agent-key",
+      oracleRecipientPubkey: "oracle-recipient",
       geminiApiKey: "gemini-key",
       upstashRedisRestUrl: "https://example.upstash.io",
       upstashRedisRestToken: "upstash-token",

@@ -1,5 +1,6 @@
 import { ScrollText, Vault } from "lucide-react";
 import type { GuardrailPolicy } from "@/lib/types";
+import { AgentDebitCard } from "./AgentDebitCard";
 import { Panel } from "./Panel";
 import { VaultWallet } from "./VaultWallet";
 
@@ -11,6 +12,7 @@ interface GuardianVaultCardProps {
 export function GuardianVaultCard({ policy }: GuardianVaultCardProps) {
   return (
     <Panel title="Guardian Vault Status" icon={Vault} bodyClassName="space-y-5">
+      <AgentDebitCard />
       <VaultWallet />
 
       <div>
